@@ -14,7 +14,7 @@ public static class ReadOnlySpanParameterInfosExtension
     /// Converts a span of <see cref="ParameterInfo"/> into an array of their corresponding <see cref="Type"/> objects.
     /// </summary>
     /// <returns>Converts a span of <see cref="ParameterInfo"/> into an array of their corresponding <see cref="Type"/> objects.</returns>
-    [Pure]
+    [Pure, MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Type[] ToTypes(this ReadOnlySpan<ParameterInfo> parameterInfos)
     {
         int length = parameterInfos.Length;
@@ -24,6 +24,9 @@ public static class ReadOnlySpanParameterInfosExtension
 
         if (length == 1)
             return [parameterInfos[0].ParameterType];
+
+        if (length == 2)
+            return [parameterInfos[0].ParameterType, parameterInfos[1].ParameterType];
 
         var result = new Type[length];
 
